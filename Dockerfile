@@ -1,7 +1,7 @@
 FROM debian:sid-20261123-slim
 
 ENV LANG=C.UTF-8 LC_ALL=C.UTF-8
-ENV PATH /home/user/.local/bin:/opt/conda/bin:$PATH
+ENV PATH=/home/user/.local/bin:/opt/conda/bin:$PATH
 
 ARG NB_USER=user
 ARG NB_UID=1000
@@ -61,6 +61,7 @@ RUN CONDA_VERSION="py314_26.9.4-1" && \
 
 RUN conda install -y \
         pyqt=5.9.9999 \
+        conda-forge::pyarrow \
         graphviz \
         imagemagick \
         'ipylab>=1.1.0' \
